@@ -85,12 +85,21 @@ state.audio.bgMusic.loop = true;
 state.audio.bgMusic.volume = 0.28;
 
 /**
- * Pré-carregamento assíncrono do herói Dante.
+ * Pré-carregamento assíncrono do herói Dante (combate, dança e vitória).
  */
 async function preloadHero() {
-    const img = new Image();
-    img.src = "./src/img/player.png";
-    return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    const assets = [
+        "./src/img/enemy-fighting.gif",
+        "./src/img/enemy-dancing.gif",
+        "./src/img/enemy-victory.gif"
+    ];
+    return Promise.all(
+        assets.map((src) => {
+            const img = new Image();
+            img.src = src;
+            return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+        })
+    );
 }
 
 function playSound(type, combo = 1) {

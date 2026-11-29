@@ -387,6 +387,35 @@ footer {
     align-items: center;
 }
 
+/* Molduras de Animação do Herói nos Modais */
+.modal-hero-frame {
+    width: clamp(90px, 18vh, 130px);
+    height: clamp(90px, 18vh, 130px);
+    background-color: #FFFFFF;
+    margin: 0 auto clamp(4px, 1vh, 10px) auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.defeat-frame {
+    border: 3px solid var(--danger);
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+}
+
+.victory-frame {
+    border: 3px solid var(--highlight);
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+}
+
+.modal-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 #modal-game-over .info-block,
 #modal-victory .info-block {
     flex-direction: column !important;

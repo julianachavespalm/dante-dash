@@ -77,43 +77,43 @@
             <div class="game-board">
                 <!-- Linha 1 (Superior): 7, 8, 9 (Q, W, E) -->
                 <div class="cell" id="7">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>7</span>
                 </div>
                 <div class="cell" id="8">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>8</span>
                 </div>
                 <div class="cell" id="9">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>9</span>
                 </div>
 
                 <!-- Linha 2 (Meio): 4, 5, 6 (A, S, D) -->
                 <div class="cell" id="4">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>4</span>
                 </div>
                 <div class="cell" id="5">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>5</span>
                 </div>
                 <div class="cell" id="6">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>6</span>
                 </div>
 
                 <!-- Linha 3 (Inferior): 1, 2, 3 (Z, X, C) -->
                 <div class="cell" id="1">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>1</span>
                 </div>
                 <div class="cell" id="2">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>2</span>
                 </div>
                 <div class="cell" id="3">
-                    <img src="./src/img/player.png" alt="Dante" class="hero-sprite">
+                    <img src="./src/img/enemy-fighting.gif" alt="Dante" class="hero-sprite">
                     <span>3</span>
                 </div>
             </div>
@@ -216,8 +216,11 @@
             </div>
             
             <div class="modal-body">
+                <div class="modal-hero-frame defeat-frame">
+                    <img src="./src/img/enemy-dancing.gif" alt="Dante Dançando" class="modal-hero-img">
+                </div>
+
                 <div class="info-block">
-                    <div class="info-emoji"><span class="material-symbols-outlined" style="color: var(--danger);">heart_broken</span></div>
                     <div class="info-text">
                         <h3 id="game-over-title">Sem Vidas!</h3>
                         <p id="game-over-msg">Os reflexos falharam desta vez, mas o Dante está pronto para a revanche no castelo!</p>
@@ -262,8 +265,11 @@
             </div>
             
             <div class="modal-body">
+                <div class="modal-hero-frame victory-frame">
+                    <img src="./src/img/enemy-victory.gif" alt="Dante Vitória" class="modal-hero-img">
+                </div>
+
                 <div class="info-block">
-                    <div class="info-emoji"><span class="material-symbols-outlined" style="color: var(--secondary);">emoji_events</span></div>
                     <div class="info-text">
                         <h3 id="victory-title">Missão Cumprida!</h3>
                         <p id="victory-msg">Incrível! Você sobreviveu aos 60 segundos com reflexos lendários!</p>
