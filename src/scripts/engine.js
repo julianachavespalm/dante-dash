@@ -454,30 +454,44 @@ function setupEvents() {
         state.view.btnRestartVictory.addEventListener("click", startMatch);
     }
 
-    // Teclado (1 a 9 e QWE/ASD/ZXC)
+    // Teclado (Numpad 789/456/123 e QWE/ASD/ZXC correspondentes ao grid físico)
     const keyMap = {
-        "1": "1", "2": "2", "3": "3",
-        "4": "4", "5": "5", "6": "6",
         "7": "7", "8": "8", "9": "9",
-        "q": "1", "w": "2", "e": "3",
+        "4": "4", "5": "5", "6": "6",
+        "1": "1", "2": "2", "3": "3",
+        "q": "7", "w": "8", "e": "9",
         "a": "4", "s": "5", "d": "6",
-        "z": "7", "x": "8", "c": "9"
+        "z": "1", "x": "2", "c": "3"
+    };
+
+    const codeMap = {
+        "Numpad7": "7", "Numpad8": "8", "Numpad9": "9",
+        "Numpad4": "4", "Numpad5": "5", "Numpad6": "6",
+        "Numpad1": "1", "Numpad2": "2", "Numpad3": "3",
+        "Digit7": "7", "Digit8": "8", "Digit9": "9",
+        "Digit4": "4", "Digit5": "5", "Digit6": "6",
+        "Digit1": "1", "Digit2": "2", "Digit3": "3",
+        "KeyQ": "7", "KeyW": "8", "KeyE": "9",
+        "KeyA": "4", "KeyS": "5", "KeyD": "6",
+        "KeyZ": "1", "KeyX": "2", "KeyC": "3"
     };
 
     window.addEventListener("keydown", (e) => {
         const key = e.key.toLowerCase();
-        if (keyMap[key]) {
-            handleCellPress(keyMap[key]);
+        const mappedCell = keyMap[key] || codeMap[e.code];
+
+        if (state.engines.fsm.is(States.PLAYING) && mappedCell) {
+            handleCellPress(mappedCell);
         } else if (key === " ") {
             togglePlayPause();
         } else if (key === "m") {
             toggleMusic();
-        } else if (key === "s") {
+        } else if (key === "s" && !state.engines.fsm.is(States.PLAYING)) {
             toggleSound();
         } else if (key === "h" || key === "?") {
             closeAllModals();
             if (state.view.modalHelp) state.view.modalHelp.classList.add("active");
-        } else if (key === "c") {
+        } else if (key === "c" && !state.engines.fsm.is(States.PLAYING)) {
             closeAllModals();
             if (state.view.modalCredits) state.view.modalCredits.classList.add("active");
         } else if (key === "escape") {
