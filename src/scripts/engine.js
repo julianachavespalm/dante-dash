@@ -75,7 +75,7 @@ const state = {
     },
     audio: {
         bgMusic: new Audio("./src/audios/trilha-metal__denis-martino.m4a"),
-        isMusicPlaying: false,
+        isMusicEnabled: false,
         isSoundEnabled: true,
     }
 };
@@ -135,17 +135,17 @@ function toggleMusic() {
     const btn = state.view.btnMusic;
     if (!btn) return;
 
-    if (state.audio.isMusicPlaying) {
-        state.audio.bgMusic.pause();
-        state.audio.isMusicPlaying = false;
-        btn.classList.add("muted");
+    state.audio.isMusicEnabled = !state.audio.isMusicEnabled;
+
+    if (state.audio.isMusicEnabled) {
+        btn.classList.remove("muted");
+        // A música SÓ toca se a partida estiver ativamente em andamento
+        if (state.engines.fsm && state.engines.fsm.is(States.PLAYING)) {
+            state.audio.bgMusic.play().catch(() => {});
+        }
     } else {
-        state.audio.bgMusic.play().then(() => {
-            state.audio.isMusicPlaying = true;
-            btn.classList.remove("muted");
-        }).catch(() => {
-            console.log("Autoplay de música aguardando interação do usuário.");
-        });
+        btn.classList.add("muted");
+        state.audio.bgMusic.pause();
     }
 }
 
@@ -270,6 +270,10 @@ function triggerGameOver(reason = "Sem Vidas!") {
     if (!state.engines.fsm.canTransitionTo(States.GAME_OVER)) return;
     state.engines.fsm.transitionTo(States.GAME_OVER, { reason });
 
+    // Pausa e reseta a música de fundo durante telas de fim de jogo
+    state.audio.bgMusic.pause();
+    state.audio.bgMusic.currentTime = 0;
+
     clearInterval(state.timers.clockTimerId);
     clearInterval(state.timers.spawnTimerId);
     state.timers.hitPosition = null;
@@ -295,6 +299,10 @@ function triggerGameOver(reason = "Sem Vidas!") {
 function triggerVictory() {
     if (!state.engines.fsm.canTransitionTo(States.GAME_OVER)) return;
     state.engines.fsm.transitionTo(States.GAME_OVER, { victory: true });
+
+    // Pausa e reseta a música de fundo durante telas de vitória
+    state.audio.bgMusic.pause();
+    state.audio.bgMusic.currentTime = 0;
 
     clearInterval(state.timers.clockTimerId);
     clearInterval(state.timers.spawnTimerId);
@@ -344,12 +352,16 @@ function togglePlayPause() {
     if (state.engines.fsm.is(States.PLAYING)) {
         // Pausar
         state.engines.fsm.transitionTo(States.PAUSED);
+        state.audio.bgMusic.pause();
         clearInterval(state.timers.clockTimerId);
         clearInterval(state.timers.spawnTimerId);
         updatePlayButtonIcon(false);
     } else if (state.engines.fsm.is(States.PAUSED)) {
         // Retomar
         state.engines.fsm.transitionTo(States.PLAYING);
+        if (state.audio.isMusicEnabled) {
+            state.audio.bgMusic.play().catch(() => {});
+        }
         updatePlayButtonIcon(true);
         state.timers.clockTimerId = setInterval(onClockTick, 1000);
         rescheduleSpawn();
@@ -391,8 +403,11 @@ function startMatch() {
     rescheduleSpawn();
     state.timers.clockTimerId = setInterval(onClockTick, 1000);
 
-    if (state.audio.isMusicPlaying) {
+    if (state.audio.isMusicEnabled) {
+        state.audio.bgMusic.currentTime = 0;
         state.audio.bgMusic.play().catch(() => {});
+    } else {
+        state.audio.bgMusic.pause();
     }
 }
 

@@ -1,7 +1,7 @@
 /**
  * Service Worker - Dante Dash (Offline-First Cache) v2.2
  */
-const CACHE_NAME = "dante-dash-v2.3";
+const CACHE_NAME = "dante-dash-v2.4";
 const ASSETS_TO_CACHE = [
     "./",
     "./index.html",
